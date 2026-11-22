@@ -81,13 +81,14 @@ if (pw) unlock(pw).catch(() => sessionStorage.removeItem("bc-pw"));
 /* ───────────── tabs ───────────── */
 
 function showTab(name) {
-  for (const t of ["orders", "menu"]) {
+  for (const t of ["orders", "menu", "stats"]) {
     $(`#view-${t}`).hidden = t !== name;
     $(`#tab-${t}`).classList.toggle("on", t === name);
   }
   $("#savebar").hidden = name !== "menu";
-  $("#app").classList.toggle("wide", name === "orders");
+  $("#app").classList.toggle("wide", name !== "menu");
   if (name === "orders") loadOrders();
+  if (name === "stats") loadStats();
 }
 document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 
@@ -497,6 +498,65 @@ $("#ord-csv").addEventListener("click", () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `bread-co-orders-${weekId}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+/* ───────────── STATS (read-only) ───────────── */
+
+let stats = null;
+const pctTxt = (p) => (p == null ? "–" : `${p}%`);
+
+async function loadStats() {
+  try {
+    stats = await api("/api/admin/stats");
+    renderStats();
+  } catch (err) {
+    $("#st-list").innerHTML = `<p class="empty err">${esc(err.message)}</p>`;
+  }
+}
+$("#st-refresh").addEventListener("click", loadStats);
+
+function renderStats() {
+  const t = stats.totals;
+  const big = (n, label) => `<div><p class="label">${label}</p><p class="st-n">${n}</p></div>`;
+  $("#st-totals").innerHTML = `<div class="week st-totals">
+    ${big(t.orders, "Orders")}${big(t.loaves, "Loaves")}${big(money(t.revenue) || "NT$0", "Revenue")}
+    ${big(t.uniqueCustomers, "Customers")}${big(t.repeatCustomers, "Ordered 2+ weeks")}${big(pctTxt(t.repeatRate), "Repeat rate")}</div>`;
+  if (!stats.weeks.length) {
+    $("#st-list").innerHTML = `<p class="empty">No weeks yet. Add one in the Menu tab.</p>`;
+    return;
+  }
+  const rows = stats.weeks
+    .map(
+      (w) => `<tr>
+      <td class="c-name">${esc(w.week)}${w.delivery ? `<small class="st-sub">${esc(fmt(w.delivery))}</small>` : ""}</td>
+      <td>${w.orders}</td>
+      <td>${w.loaves}${w.totalStock != null ? ` / ${w.totalStock}` : ""}</td>
+      <td>${pctTxt(w.sellThrough)}</td>
+      <td>${money(w.revenue) || "NT$0"}</td>
+      <td>${w.unpaidOrders ? `${w.unpaidOrders} · ${money(w.unpaidAmount) || "NT$0"}` : "–"}</td>
+      <td>${w.newCustomers} / ${w.returningCustomers}</td>
+      <td class="st-breads">${w.breads.map((b) => `<div>${esc(b.zh)} <small>${esc(b.en)}</small> <b>${b.sold}${b.stock != null ? ` / ${b.stock}` : ""}</b></div>`).join("")}</td>
+    </tr>`
+    )
+    .join("");
+  $("#st-list").innerHTML = `<div class="sheet-wrap"><table class="sheet">
+    <thead><tr><th>Week</th><th>Orders</th><th>Loaves / stock</th><th>Sell-through</th><th>Revenue</th><th>Unpaid</th><th>New / returning</th><th>Per bread (sold / stock)</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+$("#st-csv").addEventListener("click", () => {
+  if (!stats) return;
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const head = ["Week", "Delivery", "Orders", "Loaves", "Stock", "Sell-through %", "Revenue", "Unpaid orders", "Unpaid NT$", "New customers", "Returning customers", "Per bread"];
+  const lines = stats.weeks.map((w) =>
+    [w.week, w.delivery, w.orders, w.loaves, w.totalStock, w.sellThrough, w.revenue, w.unpaidOrders, w.unpaidAmount, w.newCustomers, w.returningCustomers, w.breads.map((b) => `${b.en || b.zh} ${b.sold}${b.stock != null ? "/" + b.stock : ""}`).join("; ")].map(q).join(",")
+  );
+  const blob = new Blob(["\ufeff" + [head.map(q).join(","), ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "bread-co-stats.csv";
   a.click();
   URL.revokeObjectURL(a.href);
 });

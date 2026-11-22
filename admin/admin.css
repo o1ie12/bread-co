@@ -150,3 +150,11 @@ select:focus { outline: none; border-color: var(--ink); }
 .oe-row input { width: 76px; margin: 0; text-align: center; }
 .oe-btns { display: flex; gap: 10px; justify-content: flex-end; }
 .c-no .link-btn { margin-top: 6px; font-size: 0.58rem; }
+
+/* stats tab */
+.st-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 20px; }
+.st-n { font: 500 1.9rem/1.1 var(--serif); margin-top: 4px; }
+.st-sub { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+.st-breads { min-width: 260px; }
+.st-breads small { color: var(--muted); font-size: 0.78rem; }
+.st-breads b { color: var(--crust); font-weight: 500; }
