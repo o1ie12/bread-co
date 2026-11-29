@@ -4,7 +4,7 @@ import { isAdmin, json } from "../lib/auth.mjs";
 const TONE = /^#[0-9a-f]{6}$/i;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
-const IMG = /^\/api\/photo\/[a-z0-9-]+$/i;
+const IMG = /^(\/api\/photo\/[a-z0-9-]+|\/images\/[\w-]+(\/[\w-]+)*\.(jpg|jpeg|png|webp))$/i;
 const ID = /^[a-z0-9-]{1,40}$/i;
 
 const num = (v, int) => {

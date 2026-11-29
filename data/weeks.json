@@ -89,7 +89,7 @@
           "desc": "草莓大福 2 個、杜拜巧克力 2 個、2 個瑪德蓮、2 個麵包（口味隨機）· 2 strawberry daifuku, 2 Dubai chocolates, 2 madeleines, 2 breads",
           "badge": "最划算 · Best value",
           "tone": "#7a2e3a",
-          "img": ""
+          "img": "/images/xmas/dubai.jpg"
         },
         {
           "id": "x-share",
@@ -101,7 +101,7 @@
           "desc": "1 個瑪德蓮、4 個麵包（含 1 個鹽可頌或蔥麵包，口味隨機）· 1 madeleine, 4 breads",
           "badge": "",
           "tone": "#a9581f",
-          "img": ""
+          "img": "/images/xmas/madeleine.jpg"
         },
         {
           "id": "x-taste",
@@ -125,7 +125,7 @@
           "desc": "草莓大福 1 個 + 杜拜巧克力 1 個 · One of each",
           "badge": "",
           "tone": "#3a2216",
-          "img": ""
+          "img": "/images/xmas/dubai-cut.jpg"
         },
         {
           "id": "x-daifuku",
@@ -137,7 +137,7 @@
           "desc": "一盒 2 個 · Box of 2",
           "badge": "",
           "tone": "#e6d8ba",
-          "img": ""
+          "img": "/images/xmas/daifuku.jpg"
         },
         {
           "id": "x-madeleine",
@@ -149,7 +149,7 @@
           "desc": "蜂蜜檸檬或伯爵茶，隨機 · Honey lemon or earl grey",
           "badge": "",
           "tone": "#e3bf73",
-          "img": ""
+          "img": "/images/xmas/madeleine.jpg"
         },
         {
           "id": "x-salt",

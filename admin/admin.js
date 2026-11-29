@@ -243,19 +243,19 @@ const XMAS = () => ({
   pickup: "12/16 (三) 下午 · Morrison Academy 聖誕市集",
   featured: 3,
   items: [
-    ["lux", "聖誕限定豪華禮", "Christmas Deluxe Bag", 440, 500, 10, "草莓大福 2 個、杜拜巧克力 2 個、2 個瑪德蓮、2 個麵包（口味隨機）· 2 strawberry daifuku, 2 Dubai chocolates, 2 madeleines, 2 breads", "最划算 · Best value", "#7a2e3a"],
-    ["share", "聖誕分享包", "Sharing Bag", 240, 250, 12, "1 個瑪德蓮、4 個麵包（含 1 個鹽可頌或蔥麵包，口味隨機）· 1 madeleine, 4 breads", "", "#a9581f"],
+    ["lux", "聖誕限定豪華禮", "Christmas Deluxe Bag", 440, 500, 10, "草莓大福 2 個、杜拜巧克力 2 個、2 個瑪德蓮、2 個麵包（口味隨機）· 2 strawberry daifuku, 2 Dubai chocolates, 2 madeleines, 2 breads", "最划算 · Best value", "#7a2e3a", "/images/xmas/dubai.jpg"],
+    ["share", "聖誕分享包", "Sharing Bag", 240, 250, 12, "1 個瑪德蓮、4 個麵包（含 1 個鹽可頌或蔥麵包，口味隨機）· 1 madeleine, 4 breads", "", "#a9581f", "/images/xmas/madeleine.jpg"],
     ["taste", "嚐鮮包", "Taster Bag", 150, 160, 12, "1 個瑪德蓮、2 個麵包（口味隨機）· 1 madeleine, 2 breads", "", "#d9a35f"],
-    ["pair", "黑白配", "Daifuku + Dubai Pair", 130, null, 4, "草莓大福 1 個 + 杜拜巧克力 1 個 · One of each", "", "#3a2216"],
-    ["daifuku", "草莓大福", "Strawberry Daifuku", 100, null, 3, "一盒 2 個 · Box of 2", "", "#e6d8ba"],
-    ["madeleine", "瑪德蓮", "Madeleine", 80, null, 2, "蜂蜜檸檬或伯爵茶，隨機 · Honey lemon or earl grey", "", "#e3bf73"],
+    ["pair", "黑白配", "Daifuku + Dubai Pair", 130, null, 4, "草莓大福 1 個 + 杜拜巧克力 1 個 · One of each", "", "#3a2216", "/images/xmas/dubai-cut.jpg"],
+    ["daifuku", "草莓大福", "Strawberry Daifuku", 100, null, 3, "一盒 2 個 · Box of 2", "", "#e6d8ba", "/images/xmas/daifuku.jpg"],
+    ["madeleine", "瑪德蓮", "Madeleine", 80, null, 2, "蜂蜜檸檬或伯爵茶，隨機 · Honey lemon or earl grey", "", "#e3bf73", "/images/xmas/madeleine.jpg"],
     ["salt", "鹽可頌", "Salt Croissant", 50, null, 5, "", "", "#c9b79a"],
     ["scallion", "蔥麵包", "Scallion Bread", 50, null, 5, "", "", "#6b7140"],
     ["matcha", "抹茶紅豆麵包", "Matcha Red Bean Bread", 40, null, 5, "", "", "#8a9468"],
     ["pineapple", "菠蘿麵包", "Pineapple Bun", 40, null, 5, "", "", "#cf8a38"],
     ["choco", "巧克力麵包", "Chocolate Bread", 40, null, 4, "", "", "#3a2216"],
     ["pumpkin", "南瓜葡萄乾麵包", "Pumpkin Raisin Bread", 40, null, 4, "", "", "#cf8a38"],
-  ].map(([id, zh, en, price, was, stock, desc, badge, tone]) => ({ id: "x-" + id, zh, en, price, was, stock, desc, badge, tone, img: "" })),
+  ].map(([id, zh, en, price, was, stock, desc, badge, tone, img = ""]) => ({ id: "x-" + id, zh, en, price, was, stock, desc, badge, tone, img })),
 });
 $("#add-xmas")?.addEventListener("click", () => {
   if (cfg.weeks.some((w) => w.id === "xmas2026")) return setStatus("The Christmas week is already in the list", "err");

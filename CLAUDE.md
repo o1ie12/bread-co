@@ -59,6 +59,8 @@ A one-page weekly order site for a home bakery (Taiwanese-style breads, baked to
 `ADMIN_PASSWORD`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `OWNER_EMAIL` (optionally `EMAIL_FROM_NAME`). A redeploy is needed after changing them.
 
 ## Known gaps and open items
+- Christmas market week (Nov 29): admin "+ Christmas market week" fills it (id `xmas2026`, deadline 12/13 22:00, pick-up 12/16 afternoon at Morrison Academy). Items can have `desc`, `was` (crossed-out value), `badge`; weeks can have `title`, `pickup`, `featured` (number of large cards; the rest show as Singles). Images may be repo files under `/images/`.
+- The Christmas photos in `images/xmas/` are reference photos found online, not the bakery's own. Replace them with real photos once the items are baked.
 - The bank QR in `assets/bank-qr.png` showed an expiry date of 2026-10-29 in the bank app. Replace it with a non-expiring or fresh one if customers report scan failures.
 - Bank payment is trust-based. The owner matches transfers by the last-5 digits, then marks the order Paid.
 - Production atomicity of `onlyIfNew` (the stock slots) was assumed from Netlify's documented behaviour. Not load-tested on the real site.

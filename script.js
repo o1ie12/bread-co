@@ -34,7 +34,7 @@ async function loadMenu() {
       featured: Number.isInteger(w.featured) && w.featured > 0 ? w.featured : null,
       items: w.items.map((it) => {
         const tone = /^#[0-9a-f]{6}$/i.test(it.tone) ? it.tone : "#d9a35f";
-        const img = /^(\/api\/photo\/[a-z0-9-]+|images\/[\w./-]+)$/i.test(it.img || "") ? it.img : "";
+        const img = /^(\/api\/photo\/[a-z0-9-]+|\/?images\/[\w-]+(\/[\w-]+)*\.(jpg|jpeg|png|webp))$/i.test(it.img || "") ? it.img : "";
         return {
           id: String(it.id),
           zh: esc(it.zh),
