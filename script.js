@@ -59,7 +59,8 @@ const { weeks: ALL_WEEKS, paymentNote } = await loadMenu();
 
 // A week with a "page" (e.g. christmas) lives at its own URL (/christmas); the home page shows the weekly menu.
 // ?page=christmas does the same, for local previews.
-const PAGE = (new URLSearchParams(location.search).get("page") || location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "").replace(/^index$/, "")).toLowerCase();
+// The separate Christmas site sets <html data-page="christmas"> so its home page is that week.
+const PAGE = (document.documentElement.dataset.page || new URLSearchParams(location.search).get("page") || location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "").replace(/^index$/, "")).toLowerCase();
 const WEEKS = ALL_WEEKS.filter((w) => w.page === PAGE);
 
 // ?now=2026-11-05 previews the site as of another date
