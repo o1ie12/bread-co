@@ -113,7 +113,9 @@ $("#pay").addEventListener("input", (e) => {
 
 function badge(i) {
   const now = Date.now();
-  const upcoming = cfg.weeks.map((w, n) => [w, n]).filter(([w]) => closesAt(w) > now).map(([, n]) => n);
+  const w = cfg.weeks[i];
+  if (w.page) return closesAt(w) > now ? [`Live at /${w.page}`, "live"] : ["Past", ""];
+  const upcoming = cfg.weeks.map((w, n) => [w, n]).filter(([w]) => !w.page && closesAt(w) > now).map(([, n]) => n);
   if (!upcoming.includes(i)) return ["Past", ""];
   if (upcoming[0] === i) return ["Live now · this week", "live"];
   if (upcoming[1] === i) return ["Next week", ""];
@@ -166,6 +168,7 @@ function renderMenu() {
         <div class="dates">
           <label>Title (optional, replaces "本週麵包 · This week")<input data-d="title" value="${esc(w.title || "")}" maxlength="40" placeholder="聖誕市集 · Christmas Market"></label>
           <label>Pick-up note (optional, replaces "delivered morning")<input data-d="pickup" value="${esc(w.pickup || "")}" maxlength="160" placeholder="12/16 (三) 下午 · Morrison Academy"></label>
+          <label>Own page (optional, e.g. christmas → /christmas; leave empty for the weekly page)<input data-d="page" value="${esc(w.page || "")}" maxlength="30" placeholder="christmas"></label>
           <label>Large cards (optional; the rest show as "Singles")<input data-d="featured" type="number" min="1" step="1" inputmode="numeric" value="${w.featured ?? ""}" placeholder="all"></label>
         </div>
         ${w.items.map((it, ii) => itemHTML(it, wi, ii)).join("")}
@@ -188,7 +191,7 @@ $("#weeks").addEventListener("input", (e) => {
     itOf(t)[f] = f === "price" || f === "was" ? numOrNull(t.value, false) : f === "stock" ? numOrNull(t.value, true) : t.value;
     markDirty();
   } else if (t.dataset.d) {
-    wkOf(t)[t.dataset.d] = t.dataset.d === "featured" ? numOrNull(t.value, true) : t.value;
+    wkOf(t)[t.dataset.d] = t.dataset.d === "featured" ? numOrNull(t.value, true) : t.dataset.d === "page" ? t.value.toLowerCase().replace(/[^a-z0-9-]/g, "") : t.value;
     markDirty();
   }
 });
@@ -240,6 +243,7 @@ const XMAS = () => ({
   deadline: "2026-12-13T22:00",
   delivery: "2026-12-16",
   title: "聖誕市集 · Christmas Market",
+  page: "christmas",
   pickup: "12/16 (三) 下午 · Morrison Academy 聖誕市集",
   featured: 3,
   items: [

@@ -21,7 +21,7 @@ async function loadMenu() {
     return r.json();
   };
   let raw = await get("/api/weeks").catch(() => null);
-  if (!raw?.weeks?.length) raw = await get("data/weeks.json").catch(() => ({ weeks: [] }));
+  if (!raw?.weeks?.length) raw = await get("/data/weeks.json").catch(() => ({ weeks: [] }));
   const tz = raw.timezone || "Asia/Taipei";
   const weeks = (raw.weeks || [])
     .map((w) => ({
@@ -32,6 +32,7 @@ async function loadMenu() {
       title: esc(w.title || ""),
       pickup: esc(w.pickup || ""),
       featured: Number.isInteger(w.featured) && w.featured > 0 ? w.featured : null,
+      page: /^[a-z0-9-]{1,30}$/.test(w.page || "") ? w.page : "",
       items: w.items.map((it) => {
         const tone = /^#[0-9a-f]{6}$/i.test(it.tone) ? it.tone : "#d9a35f";
         const img = /^(\/api\/photo\/[a-z0-9-]+|\/?images\/[\w-]+(\/[\w-]+)*\.(jpg|jpeg|png|webp))$/i.test(it.img || "") ? it.img : "";
@@ -54,7 +55,12 @@ async function loadMenu() {
   return { tz, weeks, paymentNote: String(raw.paymentNote || "") };
 }
 
-const { weeks: WEEKS, paymentNote } = await loadMenu();
+const { weeks: ALL_WEEKS, paymentNote } = await loadMenu();
+
+// A week with a "page" (e.g. christmas) lives at its own URL (/christmas); the home page shows the weekly menu.
+// ?page=christmas does the same, for local previews.
+const PAGE = (new URLSearchParams(location.search).get("page") || location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "").replace(/^index$/, "")).toLowerCase();
+const WEEKS = ALL_WEEKS.filter((w) => w.page === PAGE);
 
 // ?now=2026-11-05 previews the site as of another date
 const nowParam = new URLSearchParams(location.search).get("now");
@@ -64,6 +70,8 @@ const nowMs = () => t0 + (Date.now() - loadedAt);
 
 const idx = WEEKS.findIndex((w) => w.closesAt > nowMs());
 const cur = WEEKS[idx];
+// open pages for special weeks (shown as a link on the home page)
+const SPECIAL = PAGE ? null : ALL_WEEKS.find((w) => w.page && w.closesAt > nowMs());
 
 /* ───────────── Formatting ───────────── */
 
@@ -196,6 +204,14 @@ function setClosed() {
   paint();
 }
 
+if (SPECIAL) {
+  const a = $("#special-link");
+  a.href = `/${SPECIAL.page}`;
+  a.innerHTML = `${SPECIAL.title || "Special order"} 預購中 · Pre-orders open <span aria-hidden="true">→</span>`;
+  a.hidden = false;
+}
+if (PAGE && cur?.title) document.title = `${cur.title.replace(/&amp;/g, "&")} · Bread Co.`;
+
 if (cur) {
   buildCards();
   if (cur.title) $("#shop-label").textContent = cur.title;
@@ -251,7 +267,7 @@ if (cur) {
   $("#shop-meta").hidden = true;
   const note = $("#closed-note");
   note.hidden = false;
-  note.textContent = "New breads are coming soon. 新麵包準備中，敬請期待！";
+  note.textContent = PAGE ? "This pre-order is closed. 預購已截止，謝謝！" : "New breads are coming soon. 新麵包準備中，敬請期待！";
   $("#nav-count").textContent = "Orders closed";
   closed = true;
 }

@@ -8,6 +8,17 @@
 # The site publishes the repo root, so hide files that aren't part of the page:
 # handoff notes, package files and the server-side function code.
 # shared/ and data/ stay public because the page loads them.
+# Special order pages (a menu week with "page" set) use the same page: /christmas shows the christmas week.
+[[redirects]]
+  from = "/christmas"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/christmas/"
+  to = "/index.html"
+  status = 200
+
 [[redirects]]
   from = "/CLAUDE.md"
   to = "/404.html"

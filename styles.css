@@ -121,6 +121,8 @@ body::after {
 .c-price s { display: block; margin-bottom: 4px; font-size: 0.95rem; color: var(--muted); text-align: right; }
 .c-desc { font: 400 0.95rem/1.55 var(--zh); color: var(--ink); }
 .c-badge-m { display: none; }
+.special-link { display: block; max-width: 1240px; width: 100%; margin: 0 auto 28px; padding: 14px 18px; border: 1px solid var(--ink); border-radius: 99px; font: 500 0.72rem var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); text-decoration: none; transition: background 0.25s, color 0.25s; }
+.special-link:hover { background: var(--ink); color: var(--cream); }
 .c-save { font: 500 0.66rem var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--crust); }
 .more { max-width: 1240px; width: 100%; margin: clamp(40px, 7vw, 88px) auto 0; }
 .more-label { margin-bottom: 18px; }
