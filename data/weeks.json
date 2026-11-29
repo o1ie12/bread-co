@@ -86,7 +86,7 @@
           "price": 440,
           "was": 500,
           "stock": 10,
-          "desc": "草莓大福、杜拜巧克力、2 個瑪德蓮、2 個麵包（口味隨機）· Strawberry daifuku, Dubai chocolate, 2 madeleines, 2 breads",
+          "desc": "草莓大福 2 個、杜拜巧克力 2 個、2 個瑪德蓮、2 個麵包（口味隨機）· 2 strawberry daifuku, 2 Dubai chocolates, 2 madeleines, 2 breads",
           "badge": "最划算 · Best value",
           "tone": "#7a2e3a",
           "img": ""
@@ -119,10 +119,10 @@
           "id": "x-pair",
           "zh": "黑白配",
           "en": "Daifuku + Dubai Pair",
-          "price": 230,
-          "was": 250,
-          "stock": 2,
-          "desc": "草莓大福 + 杜拜巧克力 各一 · One of each",
+          "price": 130,
+          "was": null,
+          "stock": 4,
+          "desc": "草莓大福 1 個 + 杜拜巧克力 1 個 · One of each",
           "badge": "",
           "tone": "#3a2216",
           "img": ""
@@ -134,7 +134,7 @@
           "price": 100,
           "was": null,
           "stock": 3,
-          "desc": "",
+          "desc": "一盒 2 個 · Box of 2",
           "badge": "",
           "tone": "#e6d8ba",
           "img": ""
