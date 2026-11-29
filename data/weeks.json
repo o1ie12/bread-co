@@ -87,7 +87,7 @@
           "price": 350,
           "was": 410,
           "stock": 6,
-          "desc": "瑪德蓮 2 份、草莓大福 1 份（2 個）、杜拜巧克力 1 份（2 個）· 2 madeleines, 1 box of strawberry daifuku (2 pcs), 1 box of Dubai chocolate (2 pcs)",
+          "desc": "瑪德蓮 2 份、草莓大福 1 份（2 入）、杜拜巧克力 1 份（2 入）· 2 madeleines, 1 box of strawberry daifuku (2 pcs), 1 box of Dubai chocolate (2 pcs)",
           "badge": "最划算 · Best value",
           "tone": "#7a2e3a",
           "img": "/images/xmas/dubai.jpg"
@@ -99,7 +99,7 @@
           "price": 250,
           "was": 285,
           "stock": 8,
-          "desc": "瑪德蓮 2 份、黑白配 1 份（草莓大福 1 個 + 杜拜巧克力 1 個）· 2 madeleines, 1 strawberry daifuku + 1 Dubai chocolate",
+          "desc": "瑪德蓮 2 份、黑白配 1 份（大福、杜拜各 1 入）· 2 madeleines, 1 strawberry daifuku + 1 Dubai chocolate",
           "badge": "",
           "tone": "#a9581f",
           "img": "/images/xmas/dubai-cut.jpg"
@@ -111,7 +111,7 @@
           "price": 150,
           "was": 170,
           "stock": 6,
-          "desc": "瑪德蓮 1 份、草莓大福 1 個、$40 麵包 1 個（口味隨機）· 1 madeleine, 1 strawberry daifuku, 1 bread",
+          "desc": "瑪德蓮 1 份、草莓大福 1 入、$40 麵包 1 份（口味隨機）· 1 madeleine, 1 strawberry daifuku, 1 bread",
           "badge": "",
           "tone": "#d9a35f",
           "img": "/images/xmas/daifuku.jpg"
@@ -123,7 +123,7 @@
           "price": 350,
           "was": 400,
           "stock": 4,
-          "desc": "$40 麵包 10 個（口味混搭），班級聖誕派對用 · 10 breads, mixed, for a class party",
+          "desc": "$40 麵包 10 份（口味混搭），班級聖誕派對用 · 10 breads, mixed, for a class party",
           "badge": "團購 · For classes",
           "tone": "#cf8a38",
           "img": ""
@@ -147,7 +147,7 @@
           "price": 130,
           "was": null,
           "stock": 5,
-          "desc": "草莓大福 1 個 + 杜拜巧克力 1 個 · One of each",
+          "desc": "草莓大福、杜拜巧克力各 1 入 · One of each",
           "badge": "",
           "tone": "#3a2216",
           "img": "/images/xmas/dubai-cut.jpg"
@@ -159,7 +159,7 @@
           "price": 150,
           "was": null,
           "stock": 2,
-          "desc": "一份 2 個 · 2 pieces",
+          "desc": "一份 2 入 · 2 pieces",
           "badge": "",
           "tone": "#3a2216",
           "img": "/images/xmas/dubai.jpg"
@@ -171,7 +171,7 @@
           "price": 100,
           "was": null,
           "stock": 2,
-          "desc": "一份 2 個 · 2 pieces",
+          "desc": "一份 2 入 · 2 pieces",
           "badge": "",
           "tone": "#e6d8ba",
           "img": "/images/xmas/daifuku.jpg"
