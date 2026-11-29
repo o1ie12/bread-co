@@ -43,6 +43,7 @@ function clean(body) {
         pickup: String(w.pickup ?? "").trim().slice(0, 160),
         featured: featured && featured < w.items.length ? featured : null,
         page: /^[a-z0-9-]{1,30}$/.test(w.page || "") ? w.page : "",
+        announce: w.announce === true,
         items: w.items.map((it) => {
           if (!ID.test(it.id || "") || itemIds.has(it.id)) throw new Error("Invalid bread id");
           itemIds.add(it.id);

@@ -77,6 +77,7 @@
       "delivery": "2026-12-16",
       "title": "聖誕市集 · Christmas Market",
       "page": "christmas",
+      "announce": false,
       "pickup": "12/16 (三) 下午 · Morrison Academy 聖誕市集",
       "featured": 3,
       "items": [

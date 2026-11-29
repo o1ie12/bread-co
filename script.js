@@ -33,6 +33,7 @@ async function loadMenu() {
       pickup: esc(w.pickup || ""),
       featured: Number.isInteger(w.featured) && w.featured > 0 ? w.featured : null,
       page: /^[a-z0-9-]{1,30}$/.test(w.page || "") ? w.page : "",
+      announce: w.announce === true,
       items: w.items.map((it) => {
         const tone = /^#[0-9a-f]{6}$/i.test(it.tone) ? it.tone : "#d9a35f";
         const img = /^(\/api\/photo\/[a-z0-9-]+|\/?images\/[\w-]+(\/[\w-]+)*\.(jpg|jpeg|png|webp))$/i.test(it.img || "") ? it.img : "";
@@ -72,7 +73,8 @@ const nowMs = () => t0 + (Date.now() - loadedAt);
 const idx = WEEKS.findIndex((w) => w.closesAt > nowMs());
 const cur = WEEKS[idx];
 // open pages for special weeks (shown as a link on the home page)
-const SPECIAL = PAGE ? null : ALL_WEEKS.find((w) => w.page && w.closesAt > nowMs());
+// (only when the week is marked "announce" in admin)
+const SPECIAL = PAGE ? null : ALL_WEEKS.find((w) => w.page && w.announce && w.closesAt > nowMs());
 
 /* ───────────── Formatting ───────────── */
 
