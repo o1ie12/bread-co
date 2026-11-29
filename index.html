@@ -116,6 +116,19 @@
     </div>
   </dialog>
 
+  <!-- Pop-up ad for a special pre-order page (e.g. /christmas), shown on the home page -->
+  <dialog id="promo" aria-labelledby="promo-title">
+    <div class="promo-in">
+      <button class="sheet-x" id="promo-x" type="button" aria-label="Close">×</button>
+      <span class="promo-arch" id="promo-arch" hidden><img id="promo-img" alt=""></span>
+      <p class="label">預購中 · Pre-orders open</p>
+      <h2 id="promo-title"></h2>
+      <p class="promo-text" id="promo-text"></p>
+      <a class="btn wide" id="promo-go" href="/">前往預購 · Pre-order now →</a>
+      <button class="promo-later" id="promo-later" type="button">之後再看 · Maybe later</button>
+    </div>
+  </dialog>
+
   <!-- Bank transfer popup -->
   <dialog id="bank" aria-labelledby="bank-title">
     <div class="bank-in" data-lenis-prevent>

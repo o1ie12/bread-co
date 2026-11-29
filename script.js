@@ -210,6 +210,30 @@ if (SPECIAL) {
   a.innerHTML = `${SPECIAL.title || "Special order"} 預購中 · Pre-orders open <span aria-hidden="true">→</span>`;
   a.hidden = false;
 }
+// Pop-up ad on the home page: once a day per visitor while the special page is open
+if (SPECIAL) {
+  const KEY_P = `promo-seen-${SPECIAL.id}`;
+  let seen = 0;
+  try { seen = Number(localStorage.getItem(KEY_P)) || 0; } catch {}
+  if (Date.now() - seen > 20 * 3600 * 1000 || new URLSearchParams(location.search).has("promo")) {
+    const promo = $("#promo");
+    const pic = SPECIAL.items.find((it) => it.img);
+    if (pic) { $("#promo-img").src = pic.img; $("#promo-arch").hidden = false; }
+    $("#promo-title").innerHTML = SPECIAL.title || "Pre-orders open";
+    const names = SPECIAL.items.slice(0, SPECIAL.featured || 3).map((it) => it.zh).join("、");
+    $("#promo-text").innerHTML = `${names}，現正預購。<br>${SPECIAL.pickup || day(SPECIAL.delivery)}<br>預購截止 ${day(SPECIAL.deadline)} ${hour12(SPECIAL.deadline)}`;
+    $("#promo-go").href = `/${SPECIAL.page}`;
+    const done = () => { try { localStorage.setItem(KEY_P, String(Date.now())); } catch {} };
+    const shut = () => { done(); promo.close(); };
+    $("#promo-x").addEventListener("click", shut);
+    $("#promo-later").addEventListener("click", shut);
+    $("#promo-go").addEventListener("click", done);
+    promo.addEventListener("click", (e) => { if (e.target === promo) shut(); });
+    promo.addEventListener("cancel", done);
+    setTimeout(() => { if (!document.querySelector("dialog[open]")) promo.showModal(); }, 700);
+  }
+}
+
 if (PAGE && cur?.title) document.title = `${cur.title.replace(/&amp;/g, "&")} · Bread Co.`;
 
 if (cur) {
