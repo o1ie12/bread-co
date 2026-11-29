@@ -116,6 +116,18 @@ body::after {
 .card.picked .stepper button:hover:not(:disabled) { background: var(--crust); }
 .card.soldout .stepper { opacity: 0.35; pointer-events: none; }
 
+/* bundles: contents, crossed-out value, badge; smaller singles grid */
+.c-badge { position: absolute; top: 18%; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 6px 12px; border-radius: 99px; background: var(--ink); color: var(--cream); font: 500 0.62rem var(--sans); letter-spacing: 0.16em; text-transform: uppercase; }
+.c-price s { display: block; margin-bottom: 4px; font-size: 0.95rem; color: var(--muted); text-align: right; }
+.c-desc { font: 400 0.95rem/1.55 var(--zh); color: var(--ink); }
+.c-badge-m { display: none; }
+.c-save { font: 500 0.66rem var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--crust); }
+.more { max-width: 1240px; width: 100%; margin: clamp(40px, 7vw, 88px) auto 0; }
+.more-label { margin-bottom: 18px; }
+.cards-sm { grid-template-columns: repeat(4, 1fr); }
+.cards-sm .c-arch { height: clamp(150px, 24vh, 240px); }
+.cards-sm .c-head h3 { font-size: clamp(1.3rem, 1.7vw, 1.6rem); }
+
 /* cart bar */
 .cartbar {
   position: fixed; left: 50%; bottom: 18px; z-index: 40; transform: translateX(-50%);
@@ -217,6 +229,10 @@ section { padding: clamp(80px, 10vw, 150px) var(--gutter); }
   .c-head h3 { font-size: 1.45rem; }
   .c-head p { font-size: 0.9rem; }
   .c-price { font-size: 1.2rem; }
+  .cards-sm { grid-template-columns: 1fr; }
+  .cards-sm .c-arch { height: auto; }
+  .c-badge { display: none; }
+  .c-badge-m { display: block; justify-self: start; padding: 4px 10px; border-radius: 99px; background: var(--ink); color: var(--cream); font: 500 0.6rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
   .c-body { gap: 10px; }
   .stepper button { width: 42px; height: 38px; }
   .cartbar { left: 12px; right: 12px; transform: none; justify-content: space-between; animation-name: rise-m; }

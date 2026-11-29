@@ -40,13 +40,17 @@
     <section class="shop" id="order" data-theme="cream">
       <div class="shop-top">
         <div class="st-l">
-          <p class="label">本週麵包 · This week</p>
+          <p class="label" id="shop-label">本週麵包 · This week</p>
           <h1 class="mark" id="mark" aria-label="Bread Co."><span>Bread Co.</span></h1>
         </div>
         <dl class="st-meta" id="shop-meta"></dl>
       </div>
       <p class="closed-note" id="closed-note" hidden></p>
       <ol class="cards" id="cards"></ol>
+      <div class="more" id="cards-more" hidden>
+        <p class="label more-label">單品 · Singles</p>
+        <ol class="cards cards-sm" id="cards-more-list"></ol>
+      </div>
     </section>
   </main>
 
@@ -104,7 +108,7 @@
         <ul class="lines" id="done-lines"></ul>
         <div class="total"><span>Total</span><b id="done-total">—</b></div>
         <p class="pay" id="done-pay" hidden></p>
-        <p class="done-note"><span id="done-mail"></span> Delivered <b id="done-when"></b>.</p>
+        <p class="done-note"><span id="done-mail"></span> <span id="done-verb">Delivered</span> <b id="done-when"></b>.</p>
         <p class="done-pay">Payment: <b id="done-method">In-person cash · 當面現金</b></p>
         <button class="btn wide" id="done-close" type="button">Done</button>
       </div>

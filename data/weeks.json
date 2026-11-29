@@ -70,6 +70,160 @@
           "stock": null
         }
       ]
+    },
+    {
+      "id": "xmas2026",
+      "deadline": "2026-12-13T22:00",
+      "delivery": "2026-12-16",
+      "title": "聖誕市集 · Christmas Market",
+      "pickup": "12/16 (三) 下午 · Morrison Academy 聖誕市集",
+      "featured": 3,
+      "items": [
+        {
+          "id": "x-lux",
+          "zh": "聖誕限定豪華禮",
+          "en": "Christmas Deluxe Bag",
+          "price": 440,
+          "was": 500,
+          "stock": 10,
+          "desc": "草莓大福、杜拜巧克力、2 個瑪德蓮、2 個麵包（口味隨機）· Strawberry daifuku, Dubai chocolate, 2 madeleines, 2 breads",
+          "badge": "最划算 · Best value",
+          "tone": "#7a2e3a",
+          "img": ""
+        },
+        {
+          "id": "x-share",
+          "zh": "聖誕分享包",
+          "en": "Sharing Bag",
+          "price": 240,
+          "was": 250,
+          "stock": 12,
+          "desc": "1 個瑪德蓮、4 個麵包（含 1 個鹽可頌或蔥麵包，口味隨機）· 1 madeleine, 4 breads",
+          "badge": "",
+          "tone": "#a9581f",
+          "img": ""
+        },
+        {
+          "id": "x-taste",
+          "zh": "嚐鮮包",
+          "en": "Taster Bag",
+          "price": 150,
+          "was": 160,
+          "stock": 12,
+          "desc": "1 個瑪德蓮、2 個麵包（口味隨機）· 1 madeleine, 2 breads",
+          "badge": "",
+          "tone": "#d9a35f",
+          "img": ""
+        },
+        {
+          "id": "x-pair",
+          "zh": "黑白配",
+          "en": "Daifuku + Dubai Pair",
+          "price": 230,
+          "was": 250,
+          "stock": 2,
+          "desc": "草莓大福 + 杜拜巧克力 各一 · One of each",
+          "badge": "",
+          "tone": "#3a2216",
+          "img": ""
+        },
+        {
+          "id": "x-daifuku",
+          "zh": "草莓大福",
+          "en": "Strawberry Daifuku",
+          "price": 100,
+          "was": null,
+          "stock": 3,
+          "desc": "",
+          "badge": "",
+          "tone": "#e6d8ba",
+          "img": ""
+        },
+        {
+          "id": "x-madeleine",
+          "zh": "瑪德蓮",
+          "en": "Madeleine",
+          "price": 80,
+          "was": null,
+          "stock": 2,
+          "desc": "蜂蜜檸檬或伯爵茶，隨機 · Honey lemon or earl grey",
+          "badge": "",
+          "tone": "#e3bf73",
+          "img": ""
+        },
+        {
+          "id": "x-salt",
+          "zh": "鹽可頌",
+          "en": "Salt Croissant",
+          "price": 50,
+          "was": null,
+          "stock": 5,
+          "desc": "",
+          "badge": "",
+          "tone": "#c9b79a",
+          "img": ""
+        },
+        {
+          "id": "x-scallion",
+          "zh": "蔥麵包",
+          "en": "Scallion Bread",
+          "price": 50,
+          "was": null,
+          "stock": 5,
+          "desc": "",
+          "badge": "",
+          "tone": "#6b7140",
+          "img": ""
+        },
+        {
+          "id": "x-matcha",
+          "zh": "抹茶紅豆麵包",
+          "en": "Matcha Red Bean Bread",
+          "price": 40,
+          "was": null,
+          "stock": 5,
+          "desc": "",
+          "badge": "",
+          "tone": "#8a9468",
+          "img": ""
+        },
+        {
+          "id": "x-pineapple",
+          "zh": "菠蘿麵包",
+          "en": "Pineapple Bun",
+          "price": 40,
+          "was": null,
+          "stock": 5,
+          "desc": "",
+          "badge": "",
+          "tone": "#cf8a38",
+          "img": ""
+        },
+        {
+          "id": "x-choco",
+          "zh": "巧克力麵包",
+          "en": "Chocolate Bread",
+          "price": 40,
+          "was": null,
+          "stock": 4,
+          "desc": "",
+          "badge": "",
+          "tone": "#3a2216",
+          "img": ""
+        },
+        {
+          "id": "x-pumpkin",
+          "zh": "南瓜葡萄乾麵包",
+          "en": "Pumpkin Raisin Bread",
+          "price": 40,
+          "was": null,
+          "stock": 4,
+          "desc": "",
+          "badge": "",
+          "tone": "#cf8a38",
+          "img": ""
+        }
+      ]
     }
   ]
 }

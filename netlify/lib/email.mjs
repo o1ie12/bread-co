@@ -40,7 +40,8 @@ export const PAYMENT_LABEL = { cash: ["當面現金", "In-person cash"], bank: [
 // Confirmation to the customer (bilingual)
 export function confirmationEmail(order, week, paymentNote) {
   const no = `#${String(order.no).padStart(3, "0")}`;
-  const when = `${dayLabel(week.delivery)} morning · ${dayLabel(week.delivery)} 早上送貨`;
+  const when = week.pickup || `${dayLabel(week.delivery)} morning · ${dayLabel(week.delivery)} 早上送貨`;
+  const whenLabel = week.pickup ? "PICK UP 取貨" : "DELIVERY 送貨";
   const [payZh, payEn] = PAYMENT_LABEL[order.payment] || ["", order.payment];
   const rows = order.items
     .map((i) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e2d8c6"><span style="color:#a9581f">${i.qty}×</span>&nbsp; <span style="font-size:17px">${esc(i.zh)}</span><br><span style="color:#8b7a66;font-size:13px">${esc(i.en)}</span></td><td style="padding:10px 0;border-bottom:1px solid #e2d8c6;text-align:right">${i.price != null ? money(i.price * i.qty) : ""}</td></tr>`)
@@ -53,7 +54,7 @@ export function confirmationEmail(order, week, paymentNote) {
     <table style="width:100%;border-collapse:collapse;font-size:15px">${rows}
       ${order.total != null ? `<tr><td style="padding:14px 0 0;color:#8b7a66;font:600 12px Arial,sans-serif;letter-spacing:2px">TOTAL 合計</td><td style="padding:14px 0 0;text-align:right;font-size:22px">${money(order.total)}</td></tr>` : ""}
     </table>
-    <p style="margin:24px 0 4px;font:600 12px Arial,sans-serif;letter-spacing:2px;color:#8b7a66">DELIVERY 送貨</p>
+    <p style="margin:24px 0 4px;font:600 12px Arial,sans-serif;letter-spacing:2px;color:#8b7a66">${whenLabel}</p>
     <p style="margin:0 0 16px">${esc(when)}</p>
     <p style="margin:0 0 4px;font:600 12px Arial,sans-serif;letter-spacing:2px;color:#8b7a66">PAYMENT 付款方式</p>
     <p style="margin:0 0 16px">${esc(payZh)} · ${esc(payEn)}${paymentNote ? `<br><span style="color:#8b7a66">${esc(paymentNote)}</span>` : ""}</p>
@@ -66,7 +67,7 @@ export function confirmationEmail(order, week, paymentNote) {
     ...order.items.map((i) => `${i.qty}x ${i.zh} ${i.en || ""}${i.price != null ? "  " + money(i.price * i.qty) : ""}`),
     order.total != null ? `Total 合計: ${money(order.total)}` : "",
     "",
-    `Delivery 送貨: ${when}`,
+    `${week.pickup ? "Pick up 取貨" : "Delivery 送貨"}: ${when}`,
     `Payment 付款方式: ${payZh} / ${payEn}${paymentNote ? " — " + paymentNote : ""}`,
     order.note ? `Note 備註: ${order.note}` : "",
     "",
@@ -85,7 +86,7 @@ export function ownerEmail(order, week, adminUrl) {
     `Payment: ${(PAYMENT_LABEL[order.payment] || [])[1] || order.payment}${order.transferLast5 ? ` (transfer from …${order.transferLast5})` : ""}`,
     ...lines,
     order.note ? `Note: ${order.note}` : "",
-    `Delivery: ${dayLabel(week.delivery)} morning`,
+    week.pickup ? `Pick up: ${week.pickup}` : `Delivery: ${dayLabel(week.delivery)} morning`,
     `Manage orders: ${adminUrl}`,
   ].filter(Boolean).join("\n");
   return { subject: `New order ${no} — ${order.name}`, text, html: `<pre style="font:14px/1.5 Arial,sans-serif">${esc(text)}</pre>` };

@@ -32,12 +32,16 @@ function clean(body) {
       if (!ID.test(w.id || "") || weekIds.has(w.id)) throw new Error("Invalid week id");
       weekIds.add(w.id);
       if (!DATETIME.test(w.deadline) || !DATE.test(w.delivery)) throw new Error("Invalid date");
-      if (!Array.isArray(w.items) || w.items.length < 1 || w.items.length > 8) throw new Error("Invalid items");
+      if (!Array.isArray(w.items) || w.items.length < 1 || w.items.length > 16) throw new Error("Invalid items");
       const itemIds = new Set();
+      const featured = num(w.featured, true);
       return {
         id: w.id,
         deadline: w.deadline,
         delivery: w.delivery,
+        title: String(w.title ?? "").trim().slice(0, 40),
+        pickup: String(w.pickup ?? "").trim().slice(0, 160),
+        featured: featured && featured < w.items.length ? featured : null,
         items: w.items.map((it) => {
           if (!ID.test(it.id || "") || itemIds.has(it.id)) throw new Error("Invalid bread id");
           itemIds.add(it.id);
@@ -49,6 +53,9 @@ function clean(body) {
             img: IMG.test(it.img || "") ? it.img : "",
             price: num(it.price, false),
             stock: num(it.stock, true),
+            was: num(it.was, false),
+            desc: String(it.desc ?? "").trim().slice(0, 160),
+            badge: String(it.badge ?? "").trim().slice(0, 30),
           };
         }),
       };

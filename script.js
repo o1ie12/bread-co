@@ -29,6 +29,9 @@ async function loadMenu() {
       deadline: w.deadline,
       delivery: w.delivery,
       closesAt: wallToEpoch(w.deadline, tz),
+      title: esc(w.title || ""),
+      pickup: esc(w.pickup || ""),
+      featured: Number.isInteger(w.featured) && w.featured > 0 ? w.featured : null,
       items: w.items.map((it) => {
         const tone = /^#[0-9a-f]{6}$/i.test(it.tone) ? it.tone : "#d9a35f";
         const img = /^(\/api\/photo\/[a-z0-9-]+|images\/[\w./-]+)$/i.test(it.img || "") ? it.img : "";
@@ -41,6 +44,9 @@ async function loadMenu() {
           img,
           price: Number.isFinite(it.price) ? it.price : null,
           stock: Number.isFinite(it.stock) ? it.stock : null,
+          was: Number.isFinite(it.was) && Number.isFinite(it.price) && it.was > it.price ? it.was : null,
+          desc: esc(it.desc || ""),
+          badge: esc(it.badge || ""),
         };
       }),
     }))
@@ -101,21 +107,33 @@ const layerFor = (it) =>
     ? `<img src="${it.img}" alt="${it.zh}">`
     : `<span class="ph" style="background:linear-gradient(160deg, color-mix(in srgb, ${it.tone} 82%, #fff), ${it.tone})"></span>`;
 
-function buildCards() {
-  $("#cards").innerHTML = cur.items
-    .map(
-      (it, i) => `
+const cardHTML = (it, i) => `
       <li class="card" data-id="${esc(it.id)}">
         <button class="c-arch" type="button" aria-label="Add ${it.en || it.zh}">
           ${layerFor(it)}
-          <span class="c-no">0${i + 1}</span>
+          ${it.badge ? `<span class="c-badge">${it.badge}</span>` : ""}
+          <span class="c-no">${String(i + 1).padStart(2, "0")}</span>
           <span class="c-sold"><b>售完</b><em>Sold out</em></span>
         </button>
         <div class="c-body">
           <div class="c-head">
             <div><h3>${it.zh}</h3><p>${it.en}</p></div>
-            ${it.price != null ? `<span class="c-price">${money(it.price)}</span>` : ""}
+            ${it.price != null ? `<span class="c-price">${it.was ? `<s>${money(it.was)}</s>` : ""}${money(it.price)}</span>` : ""}
           </div>
+          ${it.badge ? `<p class="c-badge-m">${it.badge}</p>` : ""}
+          ${it.desc ? `<p class="c-desc">${it.desc}</p>` : ""}
+          ${it.was ? `<p class="c-save">省 ${money(it.was - it.price)} · Save ${money(it.was - it.price)}</p>` : ""}`;
+
+function buildCards() {
+  const split = cur.featured && cur.featured < cur.items.length ? cur.featured : cur.items.length;
+  const html = (list, from) => list.map((it, i) => cardHTML(it, from + i) + cardTail(it)).join("");
+  $("#cards").innerHTML = html(cur.items.slice(0, split), 0);
+  const extra = $("#cards-more");
+  extra.hidden = split === cur.items.length;
+  if (!extra.hidden) $("#cards-more-list").innerHTML = html(cur.items.slice(split), split);
+}
+
+const cardTail = (it) => `
           ${it.stock != null ? `<div class="c-stock"><span class="dots" aria-hidden="true">${"<i></i>".repeat(Math.min(it.stock, 24))}</span><em class="left"></em></div>` : `<div class="c-stock"><em class="left">Made to order · 現做</em></div>`}
           <div class="stepper">
             <button type="button" class="sm" aria-label="Remove one ${it.en || it.zh}">−</button>
@@ -123,10 +141,7 @@ function buildCards() {
             <button type="button" class="sp" aria-label="Add one ${it.en || it.zh}">+</button>
           </div>
         </div>
-      </li>`
-    )
-    .join("");
-}
+      </li>`;
 
 function paint() {
   cur.items.forEach((it) => {
@@ -156,7 +171,7 @@ function paint() {
   const n = count();
   const bar = $("#cartbar");
   bar.hidden = n === 0 || closed;
-  $("#cb-count").textContent = `${n} ${n === 1 ? "bread" : "breads"}`;
+  $("#cb-count").textContent = `${n} ${n === 1 ? "item" : "items"} · ${n} 件`;
   $("#cb-total").textContent = n && priceable() ? money(total()) : "";
   document.body.classList.toggle("has-cart", n > 0 && !closed);
 }
@@ -183,9 +198,12 @@ function setClosed() {
 
 if (cur) {
   buildCards();
+  if (cur.title) $("#shop-label").textContent = cur.title;
   $("#shop-meta").innerHTML = `
     <div><dt>訂單截止 · Order by</dt><dd>${day(cur.deadline)}, ${hour12(cur.deadline)}</dd><em id="m-count"></em></div>
-    <div><dt>早上送貨 · Delivered</dt><dd>${day(cur.delivery)} morning</dd></div>`;
+    ${cur.pickup
+      ? `<div><dt>取貨 · Pick up</dt><dd>${cur.pickup}</dd></div>`
+      : `<div><dt>早上送貨 · Delivered</dt><dd>${day(cur.delivery)} morning</dd></div>`}`;
 
   const tick = () => {
     const r = remaining();
@@ -196,7 +214,7 @@ if (cur) {
   tick();
   setInterval(tick, 30000);
 
-  $("#cards").addEventListener("click", (e) => {
+  const onCardClick = (e) => {
     const card = e.target.closest(".card");
     if (!card) return;
     const it = cur.items.find((x) => x.id === card.dataset.id);
@@ -208,7 +226,9 @@ if (cur) {
       if (!cart[it.id]) delete cart[it.id];
     } else return;
     paint();
-  });
+  };
+  $("#cards").addEventListener("click", onCardClick);
+  $("#cards-more-list").addEventListener("click", onCardClick);
 
   // live stock: fetch now, then every 20s while the tab is visible
   const refreshStock = async () => {
@@ -227,6 +247,7 @@ if (cur) {
   document.addEventListener("visibilitychange", refreshStock);
 } else {
   $("#cards").hidden = true;
+  $("#cards-more").hidden = true;
   $("#shop-meta").hidden = true;
   const note = $("#closed-note");
   note.hidden = false;
@@ -384,7 +405,8 @@ function showDone(out, data) {
   mail.textContent = out.emailed
     ? `A confirmation email is on its way to ${data.email.trim()}.`
     : `We have your order and will be in touch at ${data.email.trim()}.`;
-  $("#done-when").textContent = `${day(cur.delivery)} morning`;
+  $("#done-when").innerHTML = cur.pickup || `${day(cur.delivery)} morning`;
+  $("#done-verb").textContent = cur.pickup ? "Pick up 取貨:" : "Delivered";
   $("#done-method").textContent = data.payment === "bank" ? "Bank transfer · 銀行轉帳" : "In-person cash · 當面現金";
   const dp = $("#done-pay");
   dp.hidden = !paymentNote;

@@ -132,6 +132,11 @@ function itemHTML(it, wi, ii) {
           <label>Price (NT$)<input data-f="price" type="number" min="0" step="0.5" inputmode="decimal" value="${it.price ?? ""}" placeholder="40"></label>
           <label>Stock (empty = unlimited)<input data-f="stock" type="number" min="0" step="1" inputmode="numeric" value="${it.stock ?? ""}" placeholder="10"></label>
         </div>
+        <label>Contents / description (optional)<input data-f="desc" value="${esc(it.desc || "")}" maxlength="160" placeholder="例如：1 個瑪德蓮、2 個麵包 · 1 madeleine, 2 breads"></label>
+        <div class="pair">
+          <label>Crossed-out value NT$ (optional)<input data-f="was" type="number" min="0" step="1" inputmode="numeric" value="${it.was ?? ""}" placeholder="e.g. 500"></label>
+          <label>Badge (optional)<input data-f="badge" value="${esc(it.badge || "")}" maxlength="30" placeholder="最划算 · Best value"></label>
+        </div>
         <div>
           <label style="margin-bottom:8px">Colour (shown until a photo is added)</label>
           <div class="swatches">${SWATCHES.map((c) => `<button type="button" class="sw${c === it.tone ? " on" : ""}" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>
@@ -158,6 +163,11 @@ function renderMenu() {
           <label>Order deadline<input type="datetime-local" data-d="deadline" value="${esc(w.deadline)}"></label>
           <label>Delivery day<input type="date" data-d="delivery" value="${esc(w.delivery)}"></label>
         </div>
+        <div class="dates">
+          <label>Title (optional, replaces "本週麵包 · This week")<input data-d="title" value="${esc(w.title || "")}" maxlength="40" placeholder="聖誕市集 · Christmas Market"></label>
+          <label>Pick-up note (optional, replaces "delivered morning")<input data-d="pickup" value="${esc(w.pickup || "")}" maxlength="160" placeholder="12/16 (三) 下午 · Morrison Academy"></label>
+          <label>Large cards (optional; the rest show as "Singles")<input data-d="featured" type="number" min="1" step="1" inputmode="numeric" value="${w.featured ?? ""}" placeholder="all"></label>
+        </div>
         ${w.items.map((it, ii) => itemHTML(it, wi, ii)).join("")}
         <button type="button" class="btn ghost add-bread" data-act="add-item">+ Add a bread</button>
       </article>`;
@@ -175,10 +185,10 @@ $("#weeks").addEventListener("input", (e) => {
   const t = e.target;
   if (t.dataset.f) {
     const f = t.dataset.f;
-    itOf(t)[f] = f === "price" ? numOrNull(t.value, false) : f === "stock" ? numOrNull(t.value, true) : t.value;
+    itOf(t)[f] = f === "price" || f === "was" ? numOrNull(t.value, false) : f === "stock" ? numOrNull(t.value, true) : t.value;
     markDirty();
   } else if (t.dataset.d) {
-    wkOf(t)[t.dataset.d] = t.value;
+    wkOf(t)[t.dataset.d] = t.dataset.d === "featured" ? numOrNull(t.value, true) : t.value;
     markDirty();
   }
 });
@@ -207,7 +217,7 @@ $("#weeks").addEventListener("click", (e) => {
   const act = b.dataset.act;
   if (act === "add-item") {
     const w = wkOf(b);
-    if (w.items.length >= 8) return;
+    if (w.items.length >= 16) return;
     w.items.push({ id: rid("i"), zh: "", en: "", tone: SWATCHES[w.items.length % SWATCHES.length], img: "", price: null, stock: null });
   } else if (act === "rm-item") {
     const w = wkOf(b);
@@ -222,6 +232,39 @@ $("#weeks").addEventListener("click", (e) => {
   }
   markDirty();
   renderMenu();
+});
+
+// One-click Christmas market week (prices and counts from the Nov 29 plan; edit before saving)
+const XMAS = () => ({
+  id: "xmas2026",
+  deadline: "2026-12-13T22:00",
+  delivery: "2026-12-16",
+  title: "聖誕市集 · Christmas Market",
+  pickup: "12/16 (三) 下午 · Morrison Academy 聖誕市集",
+  featured: 3,
+  items: [
+    ["lux", "聖誕限定豪華禮", "Christmas Deluxe Bag", 440, 500, 10, "草莓大福、杜拜巧克力、2 個瑪德蓮、2 個麵包（口味隨機）· Strawberry daifuku, Dubai chocolate, 2 madeleines, 2 breads", "最划算 · Best value", "#7a2e3a"],
+    ["share", "聖誕分享包", "Sharing Bag", 240, 250, 12, "1 個瑪德蓮、4 個麵包（含 1 個鹽可頌或蔥麵包，口味隨機）· 1 madeleine, 4 breads", "", "#a9581f"],
+    ["taste", "嚐鮮包", "Taster Bag", 150, 160, 12, "1 個瑪德蓮、2 個麵包（口味隨機）· 1 madeleine, 2 breads", "", "#d9a35f"],
+    ["pair", "黑白配", "Daifuku + Dubai Pair", 230, 250, 2, "草莓大福 + 杜拜巧克力 各一 · One of each", "", "#3a2216"],
+    ["daifuku", "草莓大福", "Strawberry Daifuku", 100, null, 3, "", "", "#e6d8ba"],
+    ["madeleine", "瑪德蓮", "Madeleine", 80, null, 2, "蜂蜜檸檬或伯爵茶，隨機 · Honey lemon or earl grey", "", "#e3bf73"],
+    ["salt", "鹽可頌", "Salt Croissant", 50, null, 5, "", "", "#c9b79a"],
+    ["scallion", "蔥麵包", "Scallion Bread", 50, null, 5, "", "", "#6b7140"],
+    ["matcha", "抹茶紅豆麵包", "Matcha Red Bean Bread", 40, null, 5, "", "", "#8a9468"],
+    ["pineapple", "菠蘿麵包", "Pineapple Bun", 40, null, 5, "", "", "#cf8a38"],
+    ["choco", "巧克力麵包", "Chocolate Bread", 40, null, 4, "", "", "#3a2216"],
+    ["pumpkin", "南瓜葡萄乾麵包", "Pumpkin Raisin Bread", 40, null, 4, "", "", "#cf8a38"],
+  ].map(([id, zh, en, price, was, stock, desc, badge, tone]) => ({ id: "x-" + id, zh, en, price, was, stock, desc, badge, tone, img: "" })),
+});
+$("#add-xmas")?.addEventListener("click", () => {
+  if (cfg.weeks.some((w) => w.id === "xmas2026")) return setStatus("The Christmas week is already in the list", "err");
+  cfg.weeks.push(XMAS());
+  cfg.weeks.sort((a, b) => a.deadline.localeCompare(b.deadline));
+  markDirty();
+  renderMenu();
+  setStatus("Christmas week added. Check it, then press Save menu.", "ok");
+  document.querySelector('.week[data-w="' + cfg.weeks.findIndex((w) => w.id === "xmas2026") + '"]')?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 $("#add-week").addEventListener("click", () => {
