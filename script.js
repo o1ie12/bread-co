@@ -267,7 +267,7 @@ if (cur) {
   $("#shop-meta").hidden = true;
   const note = $("#closed-note");
   note.hidden = false;
-  note.textContent = PAGE ? "This pre-order is closed. 預購已截止，謝謝！" : "New breads are coming soon. 新麵包準備中，敬請期待！";
+  note.textContent = PAGE && WEEKS.length ? "This pre-order is closed. 預購已截止，謝謝！" : PAGE ? "Pre-orders open soon. 預購即將開放！" : "New breads are coming soon. 新麵包準備中，敬請期待！";
   $("#nav-count").textContent = "Orders closed";
   closed = true;
 }
