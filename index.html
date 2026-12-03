@@ -22,8 +22,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@400;500&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/vendor/lenis/lenis.css">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/xmas.css">
+  <script>
+    // Christmas look for the /christmas page only (set before first paint so it never flashes cream).
+    (function () {
+      var d = document.documentElement;
+      var p = d.dataset.page || new URLSearchParams(location.search).get("page") || location.pathname.replace(/^\/+|\/+$/g, "");
+      if (p.toLowerCase() !== "christmas") return;
+      d.classList.add("xmas");
+      var t = document.querySelector('meta[name="theme-color"]');
+      if (t) t.content = "#7c141a";
+    })();
+  </script>
 </head>
 <body>
+
+  <!-- Christmas decorations (only visible on /christmas) -->
+  <div class="xmas-deco xd-garland" aria-hidden="true"></div>
+  <div class="xmas-deco xd-snow" aria-hidden="true"></div>
+  <div class="xmas-deco xd xd-baubles-l" aria-hidden="true"></div>
+  <div class="xmas-deco xd xd-baubles-r" aria-hidden="true"></div>
+  <div class="xmas-deco xd xd-cane" aria-hidden="true"></div>
+  <div class="xmas-deco xd xd-loaf" aria-hidden="true"></div>
+  <div class="xmas-deco xd xd-tree" aria-hidden="true"></div>
+  <div class="xmas-deco xd xd-ginger" aria-hidden="true"></div>
+  <div class="xmas-deco xd xd-gifts" aria-hidden="true"></div>
 
   <header class="nav" id="nav" data-theme="cream">
     <a class="nav-logo" href="#top" aria-label="Bread Co.">
@@ -54,6 +77,14 @@
       </div>
     </section>
   </main>
+
+  <div class="xd-scene" aria-hidden="true">
+    <img src="/assets/xmas/tree.svg" alt="" width="72" loading="lazy">
+    <img src="/assets/xmas/snowman.svg" alt="" width="64" loading="lazy">
+    <img src="/assets/xmas/loaf.svg" alt="" width="74" loading="lazy">
+    <img src="/assets/xmas/ginger.svg" alt="" width="52" loading="lazy">
+    <img src="/assets/xmas/gifts.svg" alt="" width="78" loading="lazy">
+  </div>
 
   <footer class="footer" data-theme="ink">
     <div class="footer-row">

@@ -9,7 +9,7 @@ const out = fileURLToPath(new URL("./dist/", import.meta.url));
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-for (const f of ["script.js", "styles.css", "favicon.svg", "favicon.ico", "apple-touch-icon.png"]) cpSync(root + f, out + f);
+for (const f of ["script.js", "styles.css", "xmas.css", "favicon.svg", "favicon.ico", "apple-touch-icon.png"]) cpSync(root + f, out + f);
 for (const d of ["shared", "vendor", "assets", "images", "data"]) cpSync(root + d, out + d, { recursive: true });
 
 let html = readFileSync(root + "index.html", "utf8")

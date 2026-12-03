@@ -1,0 +1,61 @@
+/* Christmas theme for the /christmas pre-order page only (html.xmas, set in index.html). */
+.xmas-deco { display: none; }
+html.xmas { background: #9d1b22; }
+.xmas body { background: #9d1b22; }
+
+/* inside the page and footer the palette flips: cream text and gold accents on red */
+.xmas .shop {
+  --ink: #fff6e8; --cream: #9d1b22; --muted: rgba(255, 246, 232, 0.78); --crust: #ffd45e;
+  --line: rgba(255, 246, 232, 0.3);
+  color: var(--ink); position: relative; z-index: 1; padding-top: 124px;
+}
+.xmas .shop .c-arch { box-shadow: 0 0 0 4px #fff6e8, 0 0 0 7px #ffd45e; margin-top: 8px; }
+.xmas .shop .c-sold { background: rgba(255, 246, 232, 0.82); color: #7c141a; }
+.xmas .shop .c-badge, .xmas .shop .c-badge-m { background: #ffd45e; color: #5c1013; }
+.xmas .shop .mark { text-shadow: 0 4px 0 #6d0f15; }
+.xmas .shop .card { border-top: 2px dashed var(--line); }
+.xmas .shop .more-label, .xmas .shop #shop-label { color: #ffd45e; }
+
+.xmas .nav, .xmas .nav[data-theme] { --nav-bg: #7c141a; color: #fff6e8; }
+.xmas .nav .nav-count i { background: #ffd45e; }
+.xmas .nav .nav-order:hover { background: #fff6e8; color: #7c141a; border-color: #fff6e8; }
+
+.xmas .footer { --ink: #14503a; --cream: #fff6e8; --honey: #ffd45e; position: relative; z-index: 1; }
+.xmas .cartbar { background: #14503a; color: #fff6e8; }
+.xmas .cartbar .btn { background: #fff6e8; color: #14503a; }
+.xmas .cartbar .btn:hover { background: #ffd45e; }
+.xmas dialog .btn { background: #9d1b22; }
+.xmas dialog .btn:hover:not(:disabled) { background: #14503a; }
+
+/* decorations */
+.xmas .xmas-deco { display: block; pointer-events: none; background-repeat: no-repeat; background-size: contain; background-position: center bottom; }
+.xmas .xd-garland { position: absolute; left: 0; right: 0; top: 58px; height: 56px; z-index: 29; background: url(/assets/xmas/garland.svg) repeat-x left top / 240px 56px; }
+.xmas .xd-snow { position: fixed; inset: -300px 0 0 0; z-index: 0; background: url(/assets/xmas/snow.svg) repeat; opacity: 0.6; animation: xsnow 18s linear infinite; }
+@keyframes xsnow { to { transform: translateY(300px); } }
+.xmas .xd { position: fixed; z-index: 2; display: none; }
+.xmas .xd-baubles-l { left: 8px; top: 96px; width: 90px; height: 156px; background-image: url(/assets/xmas/baubles.svg); }
+.xmas .xd-baubles-r { right: 8px; top: 96px; width: 90px; height: 156px; background-image: url(/assets/xmas/baubles.svg); transform: scaleX(-1); }
+.xmas .xd-cane { left: 22px; top: 40%; width: 66px; height: 134px; background-image: url(/assets/xmas/cane.svg); transform: rotate(-12deg); }
+.xmas .xd-loaf { right: 12px; top: 42%; width: 108px; height: 102px; background-image: url(/assets/xmas/loaf.svg); transform: rotate(8deg); }
+.xmas .xd-tree { left: 6px; bottom: 10px; width: 122px; height: 172px; background-image: url(/assets/xmas/tree.svg); }
+.xmas .xd-ginger { right: 18px; bottom: 82px; width: 82px; height: 106px; background-image: url(/assets/xmas/ginger.svg); transform: rotate(7deg); }
+.xmas .xd-gifts { right: 8px; bottom: 8px; width: 112px; height: 92px; background-image: url(/assets/xmas/gifts.svg); }
+
+/* wide screens: keep side margins free so the decorations never cover the order form */
+@media (min-width: 1000px) {
+  .xmas .xd { display: block; }
+  .xmas .shop { padding-left: 138px; padding-right: 138px; }
+}
+
+/* phones and small windows: a little scene above the footer */
+.xmas .xd-scene { position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: 10px; padding: 0 14px; margin-top: -8px; pointer-events: none; }
+.xd-scene { display: none; }
+.xd-scene img { display: block; height: auto; min-width: 0; flex: 0 1 auto; }
+@media (min-width: 1000px) { .xmas .xd-scene { display: none; } }
+@media (max-width: 860px) {
+  .xmas .shop { padding-top: 118px; }
+  .xmas .xd-garland { top: 54px; }
+  .xmas .shop .c-arch { box-shadow: 0 0 0 3px #fff6e8, 0 0 0 5px #ffd45e; margin: 5px 0 0 5px; width: 86px; }
+  .xmas body.has-cart .xd-scene { margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .xmas .xd-snow { animation: none; } }
