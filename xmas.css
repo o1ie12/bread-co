@@ -59,3 +59,31 @@ html.xmas { background: #9d1b22; }
   .xmas body.has-cart .xd-scene { margin-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .xmas .xd-snow { animation: none; } }
+
+/* readability: products and order details sit on cream cards, dark text, no snow behind the words */
+.xmas .shop .card, .xmas .shop .st-meta {
+  --ink: #2b1b12; --cream: #fff8ec; --muted: #5f4e3d; --crust: #9d1b22; --line: rgba(43, 27, 18, 0.18);
+  background: #fff8ec; color: var(--ink); border-radius: 16px; box-shadow: 0 10px 26px rgba(60, 4, 8, 0.28);
+}
+.xmas .shop .card { border: 0; padding: 22px 18px 20px; }
+.xmas .shop .cards { align-items: stretch; flex: 0 0 auto; }
+.xmas .shop .c-body { align-content: start; }
+.xmas .shop .c-arch { box-shadow: 0 0 0 3px #fff8ec, 0 0 0 6px #d9a35f; }
+.xmas .shop .c-desc { font-size: 1rem; line-height: 1.65; }
+.xmas .shop .st-meta { padding: 14px 20px; }
+.xmas .shop .st-meta dt { font-size: 0.68rem; }
+.xmas .shop #shop-label, .xmas .shop .more-label { font-size: 0.84rem; }
+@media (max-width: 860px) {
+  .xmas .shop { padding-left: 12px; padding-right: 12px; }
+  .xmas .shop .cards { gap: 14px; }
+  .xmas .shop .card { padding: 16px 14px; gap: 14px; grid-template-columns: 84px 1fr; }
+  .xmas .shop .c-arch { width: 80px; margin: 6px 0 0 4px; box-shadow: 0 0 0 2px #fff8ec, 0 0 0 4px #d9a35f; }
+  .xmas .shop .c-head h3 { font-size: 1.3rem; letter-spacing: 0.02em; }
+  .xmas .shop .st-meta { align-self: stretch; justify-content: space-between; }
+}
+.xmas .shop .c-head { flex-direction: column; gap: 6px; }
+.xmas .shop .c-price { padding-top: 0; }
+.xmas .shop .c-price s { display: inline; margin: 0 10px 0 0; }
+.xmas .shop .st-meta > :first-child { flex-shrink: 0; }
+.xmas .shop .st-meta dt { white-space: nowrap; }
+@media (max-width: 860px) { .xmas .shop .st-meta { flex-direction: column; gap: 12px; } }
