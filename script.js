@@ -14,6 +14,16 @@ const textOn = (hex) => {
   return l > 0.55 ? "#2b1b12" : "#f4eee3";
 };
 
+// Breads with no uploaded photo get the house photo that matches their name.
+const BREAD_PHOTOS = [
+  [/鹽可頌/, "salt"], [/抹茶紅豆/, "matcha"], [/南瓜葡萄/, "pumpkin"], [/菠蘿/, "pineapple"],
+  [/蔥麵包/, "scallion"], [/巧克力麵包/, "chocolate"], [/黑芝麻.*貝果/, "sesame-bagel"],
+];
+const breadPhoto = (zh) => {
+  const hit = BREAD_PHOTOS.find(([re]) => re.test(zh || ""));
+  return hit ? `/images/breads/${hit[1]}.jpg` : "";
+};
+
 async function loadMenu() {
   const get = async (url) => {
     const r = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(4000) });
@@ -43,7 +53,7 @@ async function loadMenu() {
           en: esc(it.en),
           tone,
           fg: textOn(tone),
-          img,
+          img: img || breadPhoto(it.zh),
           price: Number.isFinite(it.price) ? it.price : null,
           stock: Number.isFinite(it.stock) ? it.stock : null,
           was: Number.isFinite(it.was) && Number.isFinite(it.price) && it.was > it.price ? it.was : null,
