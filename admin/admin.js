@@ -251,7 +251,7 @@ const XMAS = () => ({
   items: [
     ["lux", "聖誕限定豪華禮", "Christmas Deluxe Bag", 350, 410, 6, "瑪德蓮 2 份、草莓大福 1 份（2 入）、杜拜巧克力 1 份（2 入）· 2 madeleines, 1 box of strawberry daifuku (2 pcs), 1 box of Dubai chocolate (2 pcs)", "最划算 · Best value", "#7a2e3a", "/images/xmas/dubai.jpg"],
     ["share", "聖誕分享包", "Sharing Bag", 250, 285, 8, "瑪德蓮 2 份、黑白配 1 份（大福、杜拜各 1 入）· 2 madeleines, 1 strawberry daifuku + 1 Dubai chocolate", "", "#a9581f", "/images/xmas/dubai-cut.jpg"],
-    ["taste", "嚐鮮包", "Taster Bag", 150, 170, 6, "瑪德蓮 1 份、草莓大福 1 入、$40 麵包 1 份（口味隨機）· 1 madeleine, 1 strawberry daifuku, 1 bread", "", "#d9a35f", "/images/xmas/daifuku.jpg"],
+    ["taste", "嚐鮮包", "Taster Bag", 150, 170, 6, "瑪德蓮 1 份、草莓大福 1 份（2 入）、$40 麵包 1 份（口味隨機）· 1 madeleine, 1 box of strawberry daifuku (2 pcs), 1 bread", "", "#d9a35f", "/images/xmas/daifuku.jpg"],
     ["class", "班級派對包", "Class Party Pack", 350, 400, 4, "$40 麵包 10 份（口味混搭），班級聖誕派對用 · 10 breads, mixed, for a class party", "團購 · For classes", "#cf8a38"],
     ["madeleine", "瑪德蓮", "Madeleine", 80, null, 20, "蜂蜜檸檬或伯爵茶，隨機 · Honey lemon or earl grey", "", "#e3bf73", "/images/xmas/madeleine.jpg"],
     ["pair", "黑白配", "Daifuku + Dubai Pair", 130, null, 5, "草莓大福、杜拜巧克力各 1 入 · One of each", "", "#3a2216", "/images/xmas/dubai-cut.jpg"],
@@ -396,6 +396,56 @@ setInterval(() => {
   if (!document.hidden && !$("#app").hidden && !$("#view-orders").hidden) loadOrders();
 }, 30000);
 
+// What each bundle is made of, counted in pieces. Items not listed here count as themselves.
+// Taster Bag uses a full 2-piece daifuku (Mom only makes daifuku in pairs, decided Dec 11).
+const PIECES = {
+  mad: ["瑪德蓮", "Madeleine (份)"],
+  daifuku: ["草莓大福", "Strawberry daifuku (pieces)"],
+  dubai: ["杜拜巧克力", "Dubai chocolate (pieces)"],
+  any40: ["$40 麵包（口味隨機）", "NT$40 bread, any flavour"],
+};
+const RECIPES = {
+  "x-lux": { mad: 2, daifuku: 2, dubai: 2 },
+  "x-share": { mad: 2, daifuku: 1, dubai: 1 },
+  "x-taste": { mad: 1, daifuku: 2, any40: 1 },
+  "x-class": { any40: 10 },
+  "x-madeleine": { mad: 1 },
+  "x-pair": { daifuku: 1, dubai: 1 },
+  "x-dubai": { dubai: 2 },
+  "x-daifuku": { daifuku: 2 },
+};
+
+function piecesBox(week) {
+  const items = week?.items || [];
+  if (!items.some((it) => RECIPES[it.id] && (sold[it.id] || 0) > 0)) return "";
+  const tot = {};
+  const from = {};
+  const add = (key, n, src) => {
+    tot[key] = (tot[key] || 0) + n;
+    (from[key] ||= []).push(src);
+  };
+  for (const it of items) {
+    const n = sold[it.id] || 0;
+    if (!n) continue;
+    const r = RECIPES[it.id];
+    if (!r) { add(it.id, n, `${n}`); continue; }
+    for (const [k, per] of Object.entries(r)) add(k, n * per, per === 1 ? `${esc(it.en)} ${n}` : `${esc(it.en)} ${n} × ${per}`);
+  }
+  const label = (k) => PIECES[k] || (() => { const it = items.find((i) => i.id === k); return [it?.zh || k, it?.en || ""]; })();
+  const order = [...Object.keys(PIECES), ...items.filter((it) => !RECIPES[it.id]).map((it) => it.id)];
+  const rows = order.filter((k) => tot[k]).map((k) => {
+    const [zh, en] = label(k);
+    const src = PIECES[k] ? `<small>${from[k].join(" + ")}</small>` : "";
+    return `<div class="sum-row"><span class="s-n">${esc(zh)}<small>${esc(en)}</small>${src}</span><span class="s-bar"></span><span class="s-c"><b>${tot[k]}</b></span></div>`;
+  });
+  return `
+    <div class="week summary">
+      <div class="sum-head"><div><p class="label">Pieces to make</p></div>
+        <div class="sum-tot">bundles split into pieces · cancelled orders not counted</div></div>
+      ${rows.join("")}
+    </div>`;
+}
+
 function renderOrders() {
   const week = cfg.weeks.find((w) => w.id === weekId);
   const live = orders.filter((o) => o.status !== "cancelled");
@@ -414,7 +464,7 @@ function renderOrders() {
       <div class="sum-head"><div><p class="label">To bake</p></div>
         <div class="sum-tot"><b>${live.length}</b> orders${revenue ? ` · <b>${money(revenue)}</b>` : ""}</div></div>
       ${rows.join("")}
-    </div>`;
+    </div>${piecesBox(week)}`;
 
   if (!orders.length) {
     $("#ord-list").innerHTML = `<p class="empty">No orders yet for this week.</p>`;
